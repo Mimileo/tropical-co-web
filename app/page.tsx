@@ -27,7 +27,7 @@ export default function Page() {
             src="/heroscape.png"
             fill
             className="object-cover"
-            alt="Landscaping, Nursery in Salinas - Tropical Landscaping, Bay Area"
+            alt="Landscaping, Nursery in Salinas - Tropical Landscaping Co, Bay Area"
             priority
           />
         </div>
@@ -38,7 +38,7 @@ export default function Page() {
             src="/heroscape.png"
             fill
             className="object-cover"
-            alt="Landscaping, Nursery in Salinas - Tropical Landscaping, Bay Area"
+            alt="Landscaping, Nursery in Salinas - Tropical Landscaping Co, Bay Area"
             priority
             sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw"
 
@@ -51,10 +51,12 @@ export default function Page() {
         {/* Text or Content over the Image (Optional) */}
         <div className="absolute w-full lg:w-3/4 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-center">
           <h1 className="text-2xl md:text-2xl font-bold sm:text-5xl lg:text-6xl mb-4 sm:mb-6 lg:mb-8">
-            Your Landscaping Journey Begins Here
+            Professional Landscaping Services in Salinas, CA
           </h1>
           <p className="text-base md:text-lg lg:text-xl mb-6 sm:mb-8 lg:mb-10">
-            Transforming spaces in the Bay Area since 2004
+              Tropical Landscaping Co. provides professional landscaping,
+              garden maintenance, irrigation, and landscape installation
+              services in Salinas, Monterey County, and surrounding areas.
           </p>
 
           {/* Explore More Button */}
@@ -69,9 +71,11 @@ export default function Page() {
 
       <div className="mt-4 flex grow flex-col gap-4 md:flex-row" id="section2">
         <div className="flex flex-col justify-center gap-6 rounded-lg bg-gray-50 px-6 py-10 md:w-2/5 md:px-20">
-         <h1 className={`${open_sans.className} text-xl font-semibold text-gray-800 md:text-2xl md:leading-normal`}>Top-Quality Landscaping Services in the Bay Area</h1>
+         <h1 className={`${open_sans.className} text-xl font-semibold text-gray-800 md:text-2xl md:leading-normal`}>
+           Residential Landscaping and Garden Maintenance in Salinas, CA
+         </h1>
           <p className={`${open_sans.className} text-gray-800 md:text-md md:leading-normal`}>
-            <strong>Tropical Landscaping Company</strong> - A landscaping company serving the Bay Area since 2004
+            <strong>Tropical Landscaping Co</strong> - A landscaping company serving the Bay Area since 2004
           </p>
          
           <div className="mx-auto">

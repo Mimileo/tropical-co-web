@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { FaYelp, FaLinkedin, } from "react-icons/fa";
 import { GrInstagram } from "react-icons/gr";
 import IconButton from "../icon-button";
@@ -13,7 +12,7 @@ export default function Footer() {
           <IconButton href="#" icon={GrInstagram} colorClass="text-pink-500" ariaLabel="Visit Tropical Landscaping Instagram page" />
         </div>
         <div className="mb-2 flex space-x-2 text-sm text-gray-500 dark:text-gray-400">
-          <div>Tropical Landscaping</div>
+          <div>Tropical Landscaping Co</div>
           <div>{` • `}</div>
           <div>{`© ${new Date().getFullYear()}`}</div>
           <div>{` • `}</div>
