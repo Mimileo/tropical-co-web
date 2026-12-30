@@ -15,11 +15,10 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.tropicallandscaping.tech'),
 
 
-  title: {
-    default: 'Landscaping Services | Salinas, CA, Monterey & Bay Area | Tropical Landscaping Co.',
-    template: '%s | Tropical Landscaping Co.',
+ title: {
+    default: "Landscaping in Salinas, CA | Tropical Landscaping Co.",
+    template: "%s | Tropical Landscaping Co.",
   },
-
   description:
     'Professional landscaping services in Salinas, Monterey, Santa Clara, and Santa Cruz counties. Landscape installation, irrigation, and garden maintenance since 2004.',
 

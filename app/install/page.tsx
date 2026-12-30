@@ -21,13 +21,15 @@ export default function Page() {
           </p>
 
           <h1 className="mb-6 text-4xl font-bold leading-tight md:text-5xl text-tropical-cream">
-            Professional Landscape Installation
+             Professional Landscape Installation in Monterey
+              &amp; Santa Clara Counties
           </h1>
 
           <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-green-50">
-            Transform your outdoor space with professional
-            landscape installation services in Salinas,
-            Prunedale, Monterey County, and surrounding areas.
+            Transform your outdoor space with professional landscape
+            installation services throughout Monterey and Santa Clara
+            counties, including Salinas, Prunedale, Gilroy, Morgan Hill,
+            and surrounding communities.
           </p>
 
           <a
