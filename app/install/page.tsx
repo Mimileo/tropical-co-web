@@ -4,10 +4,9 @@ import CallToAction from "../ui/call-to-action";
 
 
 export const metadata: Metadata = {
-  title:
-    "Landscape Installation in Salinas & Monterey County | Tropical Landscaping Co",
+  title: "Landscape Installation in Monterey & Santa Clara Counties",
   description:
-    "Explore landscape installation services from Tropical Landscaping Co. Serving Salinas, Prunedale, Monterey County, and surrounding communities. Call (831) 663-4616 for a free quote.",
+    "Professional landscape installation services in Monterey and Santa Clara counties, including Salinas, Prunedale, Gilroy, and surrounding communities. Call (831) 663-4616 for a free quote.",
 };
 
 export default function Page() {
