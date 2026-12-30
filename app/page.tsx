@@ -45,7 +45,8 @@ export default function Page() {
           </p>
 
           <h1 className="mb-6 text-3xl font-bold leading-tight text-tropical-cream sm:text-4xl md:text-5xl lg:text-6xl">
-            Professional Landscaping Services Across the Central Coast & Bay Area
+              Professional Landscaping Services in Salinas, CA,
+              and Monterey, Santa Clara &amp; Santa Cruz Counties
           </h1>
 
           <p className="text-base md:text-lg lg:text-xl mb-6 sm:mb-8 lg:mb-10">
@@ -54,9 +55,11 @@ export default function Page() {
           </p>
 
           <p className="mx-auto mb-10 max-w-3xl text-lg leading-relaxed text-gray-100 md:text-xl">
-            From landscape installation and irrigation to garden
-            maintenance, we help create and maintain beautiful
-            outdoor spaces tailored to your property.
+              Tropical Landscaping Co. provides professional landscape
+              installation, irrigation, and garden maintenance services
+              in Salinas, Monterey County, and surrounding Central Coast
+              communities. We create and maintain beautiful outdoor
+              spaces tailored to your property.
           </p>
 
          
@@ -136,8 +139,28 @@ export default function Page() {
             </p>
 
             <p className="mb-6 leading-relaxed text-tropical-text">
-              Tropical Landscaping Co. is a landscaping
-              company serving the Bay Area since 2004.
+                Tropical Landscaping Co. has provided professional
+                landscaping services since 2004, serving homeowners
+                and properties throughout Salinas, Monterey County,
+                Santa Cruz, and the surrounding Bay Area.
+            </p>
+
+            <p className="mb-6 leading-relaxed text-tropical-text">
+              Whether you're planning a new outdoor space or improving
+              an existing landscape, explore our{" "}
+              <Link
+                href="/install"
+                className="font-semibold text-tropical-forest underline hover:text-tropical-dark"
+              >
+                landscape installation services
+              </Link>
+              {" "}or learn more about our{" "}
+              <Link
+                href="/services"
+                className="font-semibold text-tropical-forest underline hover:text-tropical-dark"
+              >
+                landscaping and maintenance services
+              </Link>.
             </p>
 
             <p className="mb-8 leading-relaxed text-tropical-text">
