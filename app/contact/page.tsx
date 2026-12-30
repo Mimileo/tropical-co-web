@@ -3,7 +3,13 @@ import { ContactForm } from "../ui/contact-form";
 import { GrLocationPin, GrMapLocation } from "react-icons/gr";
 import CallToAction from "../ui/call-to-action";
 
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Contact Us | Free Landscaping Quotes",
+  description:
+    "Contact Tropical Landscaping Co. for a free landscaping quote. Serving Salinas, Monterey County, Santa Clara County, Santa Cruz County, and surrounding communities. Call (831) 663-4616.",
+};
 
 export default function Page() {
   return (
@@ -108,10 +114,10 @@ export default function Page() {
                   </h2>
 
                   <p className="leading-relaxed text-tropical-text">
-                    Tropical Landscaping serves homeowners
-                    throughout Salinas, Prunedale,
-                    Monterey County, Santa Cruz County,
-                    Santa Clara County, and surrounding areas.
+                    Tropical Landscaping serves homeowners throughout
+                      Monterey County and Santa Clara County, including
+                      Salinas, Prunedale, Gilroy, Morgan Hill, San Jose, and
+                      surrounding communities. We also serve Santa Cruz and Alameda County.
                   </p>
 
               </div>

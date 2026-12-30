@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import ServiceList from "../ui/list/service-list";
 import CallToAction from "../ui/call-to-action";
 
+
 export const metadata: Metadata = {
-  title:
-    "Landscaping Services in Salinas & Monterey County | Tropical Landscaping Co",
+  title: "Landscaping & Maintenance Services",
   description:
-    "Professional landscaping, lawn care, pruning, and garden maintenance in Salinas, Prunedale, Monterey, San Jose, and surrounding areas. Call (831) 663-4616 for a free quote.",
+    "Explore professional landscaping and garden maintenance services from Tropical Landscaping Co. Serving Monterey, Santa Clara, and Santa Cruz counties.",
 };
 
 const serviceAreas = [
@@ -62,14 +62,14 @@ export default function Page() {
 
           <h1 className="mb-6 text-3xl font-bold leading-tight md:text-5xl text-tropical-cream">
             Professional Landscaping Services in Monterey,
-            Santa Cruz & Santa Clara Counties
+            Santa Clara &amp; Santa Cruz Counties
           </h1>
 
           <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-green-50">
-            Tropical Landscaping provides professional landscaping
-            and lawn care services throughout Salinas, Prunedale,
-            Monterey County, Santa Clara County, Santa Cruz County,
-            and surrounding communities.
+            Tropical Landscaping Co. provides professional landscaping
+            and lawn care services throughout Monterey and Santa Clara
+            counties, including Salinas, Prunedale, Gilroy, Morgan Hill, San Jose
+            and surrounding communities. We also serve Santa Cruz County and Alameda County.
           </p>
 
           <a
