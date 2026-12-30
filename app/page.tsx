@@ -8,6 +8,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import CSLBButton from "./components/cslbButton";
 import { PhoneIcon } from "@heroicons/react/20/solid";
+import CallToAction from "./ui/call-to-action";
 
 export default function Page() {
   const { status } = useSession();
@@ -230,31 +231,12 @@ export default function Page() {
       </section>
 
       {/* CALL TO ACTION */}
-      <section className="bg-tropical-dark px-6 py-16 text-center text-white">
-
-        <div className="mx-auto max-w-4xl">
-
-          <h2 className="mb-5 text-3xl font-bold md:text-4xl">
-            Ready to Transform Your Outdoor Space?
-          </h2>
-
-          <p className="mx-auto mb-8 max-w-2xl leading-relaxed text-green-100">
-            From landscape installation to ongoing garden
-            maintenance, Tropical Landscaping is here
-            to help you create and maintain beautiful
-            outdoor spaces.
-          </p>
-
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 font-semibold text-tropical-dark shadow-lg transition hover:bg-tropical-soft"
-          >
-            Request a Free Quote
-            <ArrowRightIcon className="h-5 w-5" />
-          </Link>
-
-        </div>
-      </section>
+     <CallToAction
+        variant="sage"
+        title="Transform Your Landscape Today"
+        description="Ready to improve your outdoor space? Contact Tropical Landscaping to discuss your landscaping needs and request a free consultation."
+      />
+     
 
     </main>
   );
