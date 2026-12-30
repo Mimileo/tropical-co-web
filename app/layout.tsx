@@ -16,19 +16,18 @@ export const metadata: Metadata = {
 
 
   title: {
-    default: 'Landscaping Services | Salinas, Monterey & Bay Area | Tropical Landscaping Co.',
+    default: 'Landscaping Services | Salinas, CA, Monterey & Bay Area | Tropical Landscaping Co.',
     template: '%s | Tropical Landscaping Co.',
   },
 
   description:
-    'Tropical Landscaping Co. provides professional landscaping, irrigation, garden maintenance, and landscape installation across Salinas, Monterey, Santa Cruz, Santa Clara County, and surrounding areas. Call (831) 663-4616.',
+    'Professional landscaping services in Salinas, Monterey, Santa Clara, and Santa Cruz counties. Landscape installation, irrigation, and garden maintenance since 2004.',
 
 
   openGraph: {
-    title: 'Landscaping Services | Salinas, Monterey & Bay Area | Tropical Landscaping Co.',
+    title: 'Landscaping Services | Salinas, CA, Monterey & Bay Area | Tropical Landscaping Co.',
     description:
-      'Tropical Landscaping Co. provides professional landscaping, irrigation, garden maintenance, and landscape installation across Salinas, Monterey, Santa Cruz, Santa Clara County, and surrounding areas.',
-    url: 'https://www.tropicallandscaping.tech/',
+      'Professional landscape installation, irrigation, and garden maintenance throughout Monterey, Santa Clara, and Santa Cruz counties.',
     siteName: 'Tropical Landscaping Co.',
     locale: 'en_US',
     type: 'website',
@@ -107,6 +106,15 @@ export default function RootLayout({
       {
         '@type': 'AdministrativeArea',
         name: 'Santa Clara County',
+      },
+
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Santa Cruz County',
+      },
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Alameda County',
       },
     ],
 
