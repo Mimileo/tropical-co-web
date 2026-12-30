@@ -1,20 +1,59 @@
-import React from 'react';
+import React from "react";
+import {
+  ShieldCheckIcon,
+  ArrowTopRightOnSquareIcon,
+} from "@heroicons/react/24/outline";
 
 interface CSLBButtonProps {
   licenseNumber: string;
   href: string;
 }
 
-const CSLBButton: React.FC<CSLBButtonProps> = ({ licenseNumber, href }) => {
+const CSLBButton: React.FC<CSLBButtonProps> = ({
+  licenseNumber,
+  href,
+}) => {
   return (
     <a
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
-      href={href}
-      style={{ textDecoration: 'none' }}
-      className="inline-block w-fit font-bold text-blue-600 bg-blue-100 px-2 py-1 rounded-lg shadow-md border border-blue-400 underline dark:text-blue-500 hover:no-underline hover:bg-blue-200 transition-all"
+      aria-label={`View CSLB License ${licenseNumber}`}
+      className="
+        inline-flex w-fit items-center gap-3
+        rounded-xl
+        border border-tropical-teal/40
+        bg-tropical-soft
+        px-5 py-3
+        text-sm font-semibold text-tropical-dark
+        shadow-sm
+        transition-all duration-300
+        hover:-translate-y-0.5
+        hover:border-tropical-teal
+        hover:bg-white
+        hover:shadow-md
+        focus-visible:outline
+        focus-visible:outline-2
+        focus-visible:outline-offset-2
+        focus-visible:outline-tropical-forest
+      "
     >
-      CSLB License #{licenseNumber}
+      {/* icon */}
+      <ShieldCheckIcon
+        className="h-6 w-6 shrink-0 text-tropical-forest"
+        aria-hidden="true"
+      />
+
+      {/* liscense number */}
+      <span>
+        CSLB License #{licenseNumber}
+      </span>
+
+      {/* link */}
+      <ArrowTopRightOnSquareIcon
+        className="h-4 w-4 shrink-0 text-tropical-forest"
+        aria-hidden="true"
+      />
     </a>
   );
 };

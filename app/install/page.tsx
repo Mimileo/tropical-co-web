@@ -1,39 +1,105 @@
-import Link from "next/link";
-import { lusitana, open_sans } from "../ui/fonts";
-import SideNavbar from "../ui/navigation/main-nav";
-import TropLogo from "../ui/trop-logo";
-import Image from 'next/image';
+import type { Metadata } from "next";
 import ListLayout from "../ui/list/list-layout";
+import CallToAction from "../ui/call-to-action";
 
+
+export const metadata: Metadata = {
+  title:
+    "Landscape Installation in Salinas & Monterey County | Tropical Landscaping Co",
+  description:
+    "Explore landscape installation services from Tropical Landscaping Co. Serving Salinas, Prunedale, Monterey County, and surrounding communities. Call (831) 663-4616 for a free quote.",
+};
 
 export default function Page() {
   return (
-    
-     
-      <div className="bg-white-100 min-h-screen">
-      <header className="max-w-4xl mx-auto mt-8 bg-white p-8">
-        <h1 className="text-3xl font-bold text-left">Installation</h1>
+    <div className="min-h-screen bg-tropical-cream">
+
+      <header className="bg-gradient-to-br from-tropical-dark to-tropical-forest px-6 py-20 text-white">
+        <div className="mx-auto max-w-5xl text-center">
+
+          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-green-100">
+            Tropical Landscaping Co.
+          </p>
+
+          <h1 className="mb-6 text-4xl font-bold leading-tight md:text-5xl text-tropical-cream">
+            Professional Landscape Installation
+          </h1>
+
+          <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-green-50">
+            Transform your outdoor space with professional
+            landscape installation services in Salinas,
+            Prunedale, Monterey County, and surrounding areas.
+          </p>
+
+          <a
+            href="tel:+18316634616"
+            className="inline-block rounded-full bg-white px-8 py-4 font-semibold text-tropical-dark shadow-lg transition hover:bg-tropical-soft"
+          >
+            Call for a Free Quote
+          </a>
+
+        </div>
       </header>
 
-      <section className="max-w-4xl mx-auto mt-8 bg-white p-8 ">
-        <h2 className="font-bold mb-6 text-center">Tropical Landscaping offers Installation: </h2>
+      <main className="mx-auto max-w-6xl px-5 py-16">
 
-           <div className="text-center"> 
-            <ListLayout /> 
-           </div>
+        {/* INSTALLATION SERVICES */}
+        <section className="mb-20">
 
-        <h3 className="font-bold mt-8 mb-4 text-center" >Transform Your Landscape Today!</h3>
-        <p className="mt-8 mb-4 mx-30">Contact us to schedule a consultation and experience the difference our premium maintenance services can make. Let us bring out the full potential of your outdoor environment, ensuring it remains a source of pride and joy year-round.</p>
+          <div className="mb-10 text-center">
+            <p className="mb-3 font-semibold uppercase tracking-wider text-tropical-forest">
+              What We Install
+            </p>
+
+            <h2 className="mb-5 text-3xl font-bold text-tropical-dark">
+              Our Landscape Installation Services
+            </h2>
+
+            <p className="mx-auto max-w-2xl leading-relaxed text-tropical-text">
+              Tropical Landscaping offers installation
+              solutions designed to improve the beauty,
+              functionality, and enjoyment of your
+              outdoor spaces.
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-6 shadow-md md:p-10">
+            <ListLayout />
+          </div>
+
+        </section>
 
       
-      </section>
-    </div>
-             
-       
-         
-       
+        <section className="mb-20 rounded-3xl bg-tropical-soft p-8 md:p-12">
+
+          <h2 className="mb-6 text-3xl font-bold text-tropical-dark">
+            Transform Your Landscape Today
+          </h2>
+
+          <p className="mb-5 leading-relaxed text-tropical-text">
+            Whether you're improving your backyard,
+            upgrading your front yard, or planning a
+            new outdoor space, professional landscape
+            installation can help bring your vision
+            to life.
+          </p>
+
+          <p className="leading-relaxed text-tropical-text">
+            Contact Tropical Landscaping to discuss
+            your project and explore installation
+            options suited to your property.
+          </p>
+
+        </section>
+
     
-          
-       
+    <CallToAction
+                 variant="sage"
+                 title="Transform Your Landscape Today"
+                 description="Ready to improve your outdoor space? Contact Tropical Landscaping to discuss your landscaping needs and request a free consultation."
+          />
+
+      </main>
+    </div>
   );
 }

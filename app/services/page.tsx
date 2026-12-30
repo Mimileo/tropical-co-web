@@ -1,52 +1,256 @@
-import Link from "next/link";
-import { lusitana, open_sans } from "../ui/fonts";
-import SideNavbar from "../ui/navigation/main-nav";
-import TropLogo from "../ui/trop-logo";
-import Image from 'next/image';
-import ListLayout from "../ui/list/list-layout";
+import type { Metadata } from "next";
 import ServiceList from "../ui/list/service-list";
+import CallToAction from "../ui/call-to-action";
 
+export const metadata: Metadata = {
+  title:
+    "Landscaping Services in Salinas & Monterey County | Tropical Landscaping Co",
+  description:
+    "Professional landscaping, lawn care, pruning, and garden maintenance in Salinas, Prunedale, Monterey, San Jose, and surrounding areas. Call (831) 663-4616 for a free quote.",
+};
+
+const serviceAreas = [
+  "Salinas",
+  "Prunedale",
+  "Monterey",
+  "Gilroy",
+  "Morgan Hill",
+  "San Jose",
+  "Los Gatos",
+  "Santa Clara",
+  "Sunnyvale",
+  "Monterey County",
+  "Santa Cruz County",
+  "Santa Clara County",
+  "Alameda County",
+];
+
+const benefits = [
+  {
+    title: "Professional Landscape Care",
+    description:
+      "Keep your lawn, garden, and outdoor spaces healthy and beautiful.",
+  },
+  {
+    title: "Personalized Solutions",
+    description:
+      "Landscaping services tailored to your property's needs.",
+  },
+  {
+    title: "Beautiful Outdoor Spaces",
+    description:
+      "Enhance your property's appearance and create welcoming outdoor environments.",
+  },
+  {
+    title: "Free Landscaping Quotes",
+    description:
+      "Contact us to discuss your landscaping project and request a free estimate.",
+  },
+];
 
 export default function Page() {
   return (
-    
-     
-      <div className="bg-white-100 min-h-screen">
-      <header className="max-w-4xl mx-auto mt-8 bg-white p-8">
-        <h1 className="text-3xl font-bold text-left">Our Landscaping Services</h1>
+    <div className="min-h-screen bg-[#fafaf5]">
+
+      {/* Hero section */}
+      <header className="bg-gradient-to-br from-green-900 via-green-800 to-green-700 px-6 py-20 text-white">
+        <div className="mx-auto max-w-5xl text-center">
+
+          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-green-200">
+            Tropical Landscaping Co.
+          </p>
+
+          <h1 className="mb-6 text-3xl font-bold leading-tight md:text-5xl text-tropical-cream">
+            Professional Landscaping Services in Monterey,
+            Santa Cruz & Santa Clara Counties
+          </h1>
+
+          <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-green-50">
+            Tropical Landscaping provides professional landscaping
+            and lawn care services throughout Salinas, Prunedale,
+            Monterey County, Santa Clara County, Santa Cruz County,
+            and surrounding communities.
+          </p>
+
+          <a
+            href="tel:+18316634616"
+            className="inline-block rounded-full bg-white px-8 py-4 font-semibold text-green-900 shadow-lg transition hover:bg-green-100"
+          >
+            Call for a Free Quote
+          </a>
+
+        </div>
       </header>
 
-      <section className="max-w-4xl mx-auto mt-8 bg-white p-8">
-        <h2 className="font-bold mb-6 text-center">Tropical Landscaping offers a variety of services, including: </h2>
+      <main className="mx-auto max-w-6xl px-5 py-16">
 
-           <div className="text-center"> 
-            <ServiceList /> 
-           </div>
+        {/* Srvices */}
+        <section className="mb-20">
 
-        <h3 className="font-bold mt-8 mb-4 text-center">
-        Whether it is the backyard, front yard, or garden, our expert landscaping services specialize in creating stunning backyard designs that enhance your outdoor living space.
-        </h3>
-        <p className="mt-8 mb-4 mx-30">Contact us to schedule a consultation and experience the difference our premium maintenance services can make. Let us bring out the full potential of your outdoor environment, ensuring it remains a source of pride and joy year-round.</p>
-       
-       <h1 className="font-bold mt-8 mb-4 text-center">Enhance Your Home’s Value with Expert Landscaping</h1>
+          <div className="mb-10 text-center">
+            <p className="mb-3 font-semibold uppercase tracking-wider text-green-700">
+              What We Do
+            </p>
 
-        <p>Did you know that professional landscaping can increase your home’s resale value by 15-20%? According to <a href="https://www.bankrate.com/homeownership/landscaping-increase-home-value/#:~:text=Landscaping%20can%20increase%20a%20home's%20resale%20value%20by%2015%2D20,of%20your%20home's%20current%20value." target="_blank" rel="noopener noreferrer" className="text-blue-700 underline hover:text-blue-300">Bankrate</a>, a well-maintained landscape significantly boosts your property’s curb appeal and overall worth.</p>
-        <p className="mt-8 mb-4 mx-30">
-        The Benefits of Choosing Tropical Landscaping
-        Balancing work, family, and social commitments can make it difficult to maintain your landscape on your own. Let our professional landscapers take care of your outdoor space, ensuring it looks its best all year round. We pride ourselves on providing reliable, consistent service that enhances the beauty and value of your home.
-        </p>
-        <p className="mt-8 mb-4 mx-30">
-        Get Started Today!
-        If you're seeking top-tier landscaping services in Salinas, CA, look no further. Contact us today or fill out our FREE quote form, and a professional landscaper will get back to you promptly. Let us help you create the outdoor space you've always dreamed of!
-        </p>
-      </section>
+            <h2 className="mb-5 text-3xl font-bold text-gray-900">
+              Our Landscaping Services
+            </h2>
+
+            <p className="mx-auto max-w-2xl leading-relaxed text-gray-600">
+              Whether you need regular lawn maintenance,
+              professional pruning, or help improving your
+              garden, Tropical Landscaping offers solutions
+              to keep your property looking its best.
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-white p-6 shadow-md md:p-10">
+            <ServiceList />
+          </div>
+
+        </section>
+
+        {/* Details */}
+        <section className="mb-20 rounded-3xl bg-green-50 p-8 md:p-12">
+
+          <h2 className="mb-6 text-3xl font-bold text-green-900">
+            Enhance Your Outdoor Living Space
+          </h2>
+
+          <p className="mb-5 leading-relaxed text-gray-700">
+            Your outdoor space is an extension of your home.
+            From front yards and gardens to backyard
+            landscapes, our landscaping services help
+            create attractive and welcoming environments.
+          </p>
+
+          <p className="leading-relaxed text-gray-700">
+            Regular landscape maintenance can improve
+            curb appeal, support healthy plant growth,
+            and help keep your property looking beautiful
+            throughout the year.
+          </p>
+
+        </section>
+
+        {/* benefits */}
+        <section className="mb-20">
+
+          <div className="mb-10 text-center">
+            <h2 className="text-3xl font-bold text-gray-900">
+              Why Choose Tropical Landscaping?
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-gray-600">
+              Maintaining a beautiful landscape takes time,
+              effort, and attention to detail.
+              Let us help you care for your outdoor spaces.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+
+            {benefits.map((benefit) => (
+              <div
+                key={benefit.title}
+                className="rounded-2xl border border-green-100 bg-white p-8 shadow-sm transition hover:shadow-lg"
+              >
+                <h3 className="mb-3 text-xl font-bold text-green-800">
+                  {benefit.title}
+                </h3>
+
+                <p className="leading-relaxed text-gray-600">
+                  {benefit.description}
+                </p>
+              </div>
+            ))}
+
+          </div>
+        </section>
+
+        {/* home value */}
+        <section className="mb-20 rounded-3xl bg-white p-8 shadow-md md:p-12">
+
+          <p className="mb-3 font-semibold uppercase tracking-wider text-green-700">
+            The Value of Landscaping
+          </p>
+
+          <h2 className="mb-6 text-3xl font-bold text-gray-900">
+            Enhance Your Home's Value with Professional Landscaping
+          </h2>
+
+          <p className="mb-5 leading-relaxed text-gray-700">
+            A beautiful, well-maintained landscape does more than
+            improve your home's appearance. It can also contribute
+            to your property's overall value.
+          </p>
+
+          <div className="my-8 rounded-xl border-l-4 border-green-700 bg-green-50 p-6">
+
+            <p className="text-lg leading-relaxed text-gray-800">
+              According to{" "}
+              <a
+                href="https://www.bankrate.com/homeownership/landscaping-increase-home-value/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-green-800 underline"
+              >
+                Bankrate
+              </a>
+              , landscaping can potentially increase a home's
+              resale value by 15–20%, depending on the property
+              and improvements made.
+            </p>
+
+          </div>
+
+          <p className="leading-relaxed text-gray-700">
+            At Tropical Landscaping, we help homeowners in
+            Salinas, Prunedale, Monterey County, and surrounding
+            communities maintain attractive outdoor spaces
+            that enhance curb appeal.
+          </p>
+
+        </section>
+
+        {/* SERVICE AREAS */}
+        <section className="mb-20">
+
+          <div className="mb-10 text-center">
+            <h2 className="text-3xl font-bold text-gray-900">
+              Landscaping Service Areas
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-2xl text-gray-600">
+              Tropical Landscaping serves residential
+              properties throughout Monterey County,
+              Santa Cruz County, Santa Clara County,
+              and surrounding communities.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-3">
+
+            {serviceAreas.map((area) => (
+              <span
+                key={area}
+                className="rounded-full border border-green-200 bg-white px-5 py-3 text-sm font-medium text-green-900 shadow-sm"
+              >
+                {area}
+              </span>
+            ))}
+
+          </div>
+
+        </section>
+
+        <CallToAction
+                     variant="sage"
+                     title="Transform Your Landscape Today"
+                     description="Ready to improve your outdoor space? Contact Tropical Landscaping to discuss your landscaping needs and request a free consultation."
+              />
+
+      </main>
     </div>
-             
-       
-         
-       
-    
-          
-       
   );
 }

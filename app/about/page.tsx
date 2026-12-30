@@ -1,85 +1,224 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { lusitana, open_sans } from "../ui/fonts";
-import SideNavbar from "../ui/navigation/main-nav";
-import TropLogo from "../ui/trop-logo";
-import Image from 'next/image';
+import Image from "next/image";
+import { open_sans } from "../ui/fonts";
 import CSLBButton from "../components/cslbButton";
 
 
+import {
+  CheckBadgeIcon,
+  HeartIcon,
+  SparklesIcon,
+  ArrowRightIcon,
+} from "@heroicons/react/24/outline";
+import CallToAction from "../ui/call-to-action";
+
+export const metadata: Metadata = {
+  title: "About Tropical Landscaping Co | Salinas, CA",
+  description:
+    "Learn about Tropical Landscaping Co, a landscaping company serving Salinas, Monterey County, Santa Cruz County, and Santa Clara County. CSLB License #859434.",
+};
+
 export default function Page() {
+  const licensed =
+    "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=859434";
 
-  const licensed = "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=859434"
   return (
+    <main className="min-h-screen bg-tropical-cream">
+
     
-     <main className="flex min-h-screen flex-col p-0">
-      
-      <div className="flex h-20 shrink-0 items-end rounded-lg bg-white-500 p-0 md:h-5">
-        {/* spacer */}
-      </div>
-      <div className="mt-2 flex grow flex-col gap-2 md:flex-row">
-        <div className="flex flex-col justify-center gap-6 rounded-lg bg-gray-50 px-6 py-10 md:w-2/5 md:px-20">
-            
-          <Image
-              src="/avatarborder.png"
-              width={500}
-              height={500}
-              alt="Tropical Nursery and Lanscaping Logo"
-             
-            />
+      <header className="bg-gradient-to-br from-tropical-dark to-tropical-forest px-6 py-20 text-center text-white">
+
+        <div className="mx-auto max-w-5xl">
+
+          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-green-100">
+            Get to Know Us
+          </p>
+
+          <h1 className="mb-6 text-4xl font-bold md:text-5xl text-tropical-cream">
+            About Tropical Landscaping Co.
+          </h1>
+
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-green-50">
+            Providing professional landscaping,
+            garden maintenance, and landscape
+            installation services throughout
+            Salinas and surrounding communities.
+          </p>
+
         </div>
-        <div className="flex items-center justify-center p-3 md:w-3/5 md:px-4 md:py-12">
-        <div className="mb-3 flex flex-col space-y-10 px-10 md:px-20">          
-           
-              
+      </header>
 
-            
-            <h1 className={`${open_sans.className} font-black text-xl text-gray-800 md:text-xl`}>
-            Bringing Top Landscaping to the Bay Area!</h1>
+     
+      <section id="about" className="mx-auto max-w-6xl px-5 py-20">
 
-            <h1 className={`${open_sans.className} font-extrabold text-xl text-gray-800 md:text-xl md:leading-normal mb-20`}>
-            Quailty and industry regulations are our priority! We are licensed under the Contractors State License Board!
+        <div className="grid items-center gap-12 lg:grid-cols-2">
 
-            </h1>
-             
+    
+          <div className="flex justify-center">
+
+            <div className="w-full max-w-md rounded-3xl border border-green-100 bg-white p-8 shadow-xl">
+
+              <Image
+                src="/avatarborder.png"
+                width={500}
+                height={500}
+                alt="Tropical Landscaping Co. logo"
+                className="h-auto w-full object-contain"
+                priority
+              />
+
+            </div>
+          </div>
+
          
-           <div className="mx-auto">
-           <CSLBButton licenseNumber="859434" href={licensed} />
+          <div id="company-story">
 
-             </div>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-tropical-forest">
+              Our Story
+            </p>
 
-          <p className={`${open_sans.className} text-xl text-gray-800 md:text-xl  mb-20`}>
+            <h2
+              className={`${open_sans.className} mb-6 text-3xl font-bold leading-tight text-tropical-dark md:text-4xl`}
+            >
+              Bringing Quality Landscaping to the Bay Area
+            </h2>
 
-            <strong>Tropical Landscaping</strong> is a small buisness located in Salinas, California, 
-            the salad bowl of the world! With over 10 plus years of providng services to the tricounty, you
-             can rely on the Tropical Landscaping 
-            team from maintenance to a complete garden rennovation.
+            <p className="mb-5 leading-relaxed text-tropical-text">
+              Tropical Landscaping is a small business
+              located in Salinas, California,
+              often called the Salad Bowl of the World.
+            </p>
 
+            <p className="mb-5 leading-relaxed text-tropical-text">
+              Serving the Bay Area since 2004,
+              Tropical Landscaping provides
+              landscaping services ranging from
+              regular maintenance to complete
+              garden renovations.
+            </p>
 
-          </p>
+            <p className="leading-relaxed text-tropical-text">
+              We believe in collaborating closely
+              with our clients to turn their
+              landscaping ideas into reality.
+              Your vision, goals, and preferences
+              guide our approach to creating
+              beautiful outdoor spaces.
+            </p>
 
-          <p className={`${open_sans.className} text-xl text-gray-800 md:text-xl md:leading-normal mb-20`}>
-            We believe in collaborating closely with our clients to turn their dream landscapes into reality. Your vision and goals are always our top priority as we develop and execute a landscape design that reflects your style and preferences. 
-            Our dedication to client satisfaction sets us apart as the go-to landscapers in Salinas, CA.</p>
+          </div>
 
-    
-          <p className={`${open_sans.className} text-xl text-gray-800 md:text-xl md:leading-normal mx-auto`}>
-          <strong>Call us at <a className="font-bold text-blue-600 underline dark:text-blue-500 hover:no-underline" href={"tel:8316634616"}>(831) 663 - 4616</a> for a consultation! </strong>
-        
-          </p>
-        
-          
         </div>
-        
-        <div className="mb-3 flex space-x-4">
-          
-        </div>
-            
-    
-        </div>
-      </div>
+      </section>
+
       
+      <section className="bg-tropical-soft px-5 py-20">
+
+        <div className="mx-auto max-w-6xl">
+
+          <div className="mb-12 text-center">
+
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-tropical-forest">
+              Our Commitment
+            </p>
+
+            <h2 className="text-3xl font-bold text-tropical-dark">
+              Why Choose Tropical Landscaping?
+            </h2>
+
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+
+           
+            <div className="rounded-2xl bg-white p-8 shadow-sm">
+
+              <CheckBadgeIcon className="mb-5 h-10 w-10 text-tropical-teal" />
+
+              <h3 className="mb-3 text-xl font-bold text-tropical-dark">
+                Years of Experience
+              </h3>
+
+              <p className="leading-relaxed text-tropical-text">
+                Providing landscaping and garden
+                maintenance services since 2004.
+              </p>
+
+            </div>
+
+           
+            <div className="rounded-2xl bg-white p-8 shadow-sm">
+
+              <HeartIcon className="mb-5 h-10 w-10 text-tropical-accent" />
+
+              <h3 className="mb-3 text-xl font-bold text-tropical-dark">
+                Customer-Focused Service
+              </h3>
+
+              <p className="leading-relaxed text-tropical-text">
+                We work closely with homeowners
+                to understand their landscaping
+                goals and preferences.
+              </p>
+
+            </div>
+
+            
+            <div className="rounded-2xl bg-white p-8 shadow-sm">
+
+              <SparklesIcon className="mb-5 h-10 w-10 text-tropical-teal" />
+
+              <h3 className="mb-3 text-xl font-bold text-tropical-dark">
+                Quality Landscaping
+              </h3>
+
+              <p className="leading-relaxed text-tropical-text">
+                We focus on creating and maintaining
+                attractive, functional outdoor spaces.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 py-20">
+
+        <div className="rounded-3xl border border-green-100 bg-white p-8 text-center shadow-lg md:p-12">
+
+          <CheckBadgeIcon className="mx-auto mb-5 h-12 w-12 text-tropical-forest" />
+
+          <h2 className="mb-5 text-3xl font-bold text-tropical-dark">
+            Licensed California Contractor
+          </h2>
+
+          <p className="mx-auto mb-8 max-w-2xl leading-relaxed text-tropical-text">
+            Tropical Landscaping Co. holds
+            California Contractors State License
+            Board license number 859434.
+            View our license information through
+            the official CSLB website.
+          </p>
+
+          <CSLBButton
+            licenseNumber="859434"
+            href={licensed}
+          />
+
+        </div>
+
+      </section>
+
+     
+     <CallToAction
+             variant="sage"
+             title="Transform Your Landscape Today"
+             description="Ready to improve your outdoor space? Contact Tropical Landscaping to discuss your landscaping needs and request a free consultation."
+      />
+
     </main>
-          
-       
   );
 }

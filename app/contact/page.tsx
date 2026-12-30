@@ -1,5 +1,7 @@
-import Link from "next/link";
+import { FaEnvelope, FaEnvelopeSquare, FaMapMarker, FaPhone, FaSearchLocation } from "react-icons/fa";
 import { ContactForm } from "../ui/contact-form";
+import { GrLocationPin, GrMapLocation } from "react-icons/gr";
+import CallToAction from "../ui/call-to-action";
 
 
 
@@ -7,23 +9,125 @@ export default function Page() {
   return (
     
      
-      <div className="bg-white-100 min-h-screen">
-      <header className="max-w-4xl mx-auto mt-8 bg-white p-8">
-        <h1 className="text-3xl font-bold text-left">Contact Us</h1>
-      </header>
-
-      <section className="max-w-4xl mx-auto mt-8 bg-white p-8 ">
-      <h2 className="text-xl font-semibold mb-4 mx auto text-center">Contact us for inquiries or consultation!</h2>
-
-
-         
-      <ContactForm />
-       
-       
-       
-
+      <div className="bg-white-100 min-h-screen bg-tropical-cream">
         
-      </section>
+        <header className="bg-gradient-to-br from-tropical-dark to-tropical-forest px-6 py-20 text-white">
+    
+
+          <div className="mx-auto max-w-5xl text-center">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-green-100">
+              Tropical Landscaping Co.
+            </p>
+
+            <h1 className="mb-6 text-4xl font-bold md:text-5xl text-tropical-cream">
+              Contact Us
+            </h1>
+
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-green-50">
+              Have questions about your landscaping project?
+              We're here to help. Contact Tropical Landscaping
+              to discuss your outdoor space and request a free quote.
+            </p>
+
+          </div>
+
+        </header>
+
+      
+        <main className="mx-auto max-w-6xl px-5 py-16">
+          <div className="grid gap-10 lg:grid-cols-3">
+            <section  className="rounded-3xl bg-white p-6 shadow-lg md:p-10 lg:col-span-2">
+              <div className="mb-8">
+                <p className="mb-3 font-semibold uppercase tracking-wider text-tropical-forest">
+                  Get in Touch
+                </p>
+
+                <h2 className="mb-4 text-3xl font-bold text-tropical-dark">
+                   Request a Free Landscaping Quote
+                </h2>
+
+                <p className="leading-relaxed text-tropical-text">
+                    Tell us about your landscaping needs,
+                    and we'll get back to you to discuss
+                    your project.
+                </p>
+
+              </div>
+
+
+               <ContactForm />
+
+            </section>
+
+            <aside className="space-y-6">
+              <div className="rounded-2xl bg-tropical-soft p-8 shadow-sm">
+                <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-tropical-dark">
+                  <FaPhone className="text-xl text-tropical-accent" />
+                  Call Us
+                </h2>
+
+                <p className="mb-4 text-tropical-text">
+                   Prefer to speak with us directly?
+                   Give us a call to discuss your project.
+                </p>
+
+                 <a
+                    href="tel:+18316634616"
+                    className="font-semibold text-tropical-forest underline hover:text-tropical-dark"
+                  >
+                    (831) 663-4616
+                  </a>
+
+              </div>
+
+              <div className="rounded-2xl bg-white p-8 shadow-sm">
+                    <h2  className="mb-3 flex items-center gap-2 text-xl font-bold text-tropical-dark">
+                      <FaEnvelope className="text-xl text-tropical-accent" />
+                        Email Us
+                    </h2>
+
+                     <p className="mb-4 text-tropical-text">
+                        Have questions about our landscaping services?
+                        Send us an email.
+                     </p>
+
+                    <a
+                      href="mailto:tropicallandscaping68@gmail.com"
+                      className="break-all font-semibold text-tropical-forest underline hover:text-tropical-dark"
+                    >
+                      tropicallandscaping68@gmail.com
+                    </a>
+
+              </div>
+
+              <div className="rounded-2xl bg-tropical-soft p-8 shadow-sm">
+
+                  <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-tropical-dark">
+                     <FaMapMarker className="text-xl text-tropical-accent" />
+                     Areas We Serve
+                  </h2>
+
+                  <p className="leading-relaxed text-tropical-text">
+                    Tropical Landscaping serves homeowners
+                    throughout Salinas, Prunedale,
+                    Monterey County, Santa Cruz County,
+                    Santa Clara County, and surrounding areas.
+                  </p>
+
+              </div>
+
+            </aside>
+          </div>
+
+        <CallToAction
+                     variant="sage"
+                     title="Transform Your Landscape Today"
+                     description="Ready to improve your outdoor space? Contact Tropical Landscaping to discuss your landscaping needs and request a free consultation."
+        />
+
+        </main>
+         
+       
     </div>       
   );
 }
