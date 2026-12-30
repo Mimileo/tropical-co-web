@@ -1,5 +1,5 @@
 
-import '@/app/ui/global.css';
+import './ui/global.css';
 import { inter } from '@/app/ui/fonts';
 import SideNavbar from './ui/navigation/main-nav';
 import Footer from './ui/navigation/footer';
@@ -12,17 +12,28 @@ import CanonicalLink from './components/CanonicalLink';
 
 
 export const metadata: Metadata = {
-  title: "Landscaping Services in Salinas, CA | Tropical Landscaping Co.",
-  description: "Tropical Landscaping Co. offers professional landscaping, garden maintenance, irrigation, and landscape installation in Salinas, Monterey, and surrounding areas.",
-  
+  metadataBase: new URL('https://www.tropicallandscaping.tech'),
+
+
+  title: {
+    default: 'Landscaping Services | Salinas, Monterey & Bay Area | Tropical Landscaping Co.',
+    template: '%s | Tropical Landscaping Co.',
+  },
+
+  description:
+    'Tropical Landscaping Co. provides professional landscaping, irrigation, garden maintenance, and landscape installation across Salinas, Monterey, Santa Cruz, Santa Clara County, and surrounding areas. Call (831) 663-4616.',
+
+
   openGraph: {
-    title: 'Landscaping Services in Salinas, CA | Tropical Landscaping Co.',
+    title: 'Landscaping Services | Salinas, Monterey & Bay Area | Tropical Landscaping Co.',
     description:
-      'Professional landscaping, garden maintenance, irrigation, and landscape installation in Salinas and Monterey County.',
-    url: 'https://www.tropicallandscaping.tech',
+      'Tropical Landscaping Co. provides professional landscaping, irrigation, garden maintenance, and landscape installation across Salinas, Monterey, Santa Cruz, Santa Clara County, and surrounding areas.',
+    url: 'https://www.tropicallandscaping.tech/',
     siteName: 'Tropical Landscaping Co.',
+    locale: 'en_US',
     type: 'website',
   },
+
 
   icons: {
     icon: [
@@ -58,7 +69,7 @@ export default function RootLayout({
     name: "Tropical Landscaping Co.",
     
     description:
-    'Professional landscaping, garden maintenance, irrigation, and landscape installation services in Salinas, CA and surrounding areas.',
+    'Professional landscaping, landscape installation, irrigation, and garden maintenance services in Salinas, Monterey County, and surrounding communities.',
 
     telephone: "+1-831-663-4616",
 
@@ -66,7 +77,8 @@ export default function RootLayout({
 
     logo: "https://www.tropicallandscaping.tech/logo.png",
 
-     address: {
+
+    address: {
       '@type': 'PostalAddress',
       streetAddress: '16625 Blackie Rd',
       addressLocality: 'Prunedale',
@@ -76,11 +88,46 @@ export default function RootLayout({
     },
 
     areaServed: [
-      { '@type': 'City', name: 'Salinas' },
-      { '@type': 'City', name: 'Monterey' },
-      { '@type': 'City', name: 'Santa Cruz' },
-      { '@type': 'AdministrativeArea', name: 'Santa Clara County' },
+      {
+        '@type': 'City',
+        name: 'Salinas',
+      },
+      {
+        '@type': 'City',
+        name: 'Monterey',
+      },
+      {
+        '@type': 'City',
+        name: 'Santa Cruz',
+      },
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Monterey County',
+      },
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Santa Clara County',
+      },
     ],
+
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Landscaping Services',
+      itemListElement: [
+        {
+          '@type': 'OfferCatalog',
+          name: 'Landscape Installation',
+        },
+        {
+          '@type': 'OfferCatalog',
+          name: 'Irrigation Services',
+        },
+        {
+          '@type': 'OfferCatalog',
+          name: 'Garden Maintenance',
+        },
+      ],
+    }
   };
 
   return (
@@ -96,10 +143,11 @@ export default function RootLayout({
             gtag('config', 'G-2TJXKRK8WP');
           `}
         </Script>
-        <Script 
-          id="schema-org" 
+       <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
+          }}
         />
       </head>
       <body suppressHydrationWarning={true} className={`${inter.className} antialiased`}>

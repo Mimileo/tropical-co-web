@@ -1,130 +1,159 @@
 "use client";
+
 import Link from "next/link";
-import React, { useState } from "react";
-import { FaBars, FaTimes, FaTachometerAlt, FaSignInAlt } from "react-icons/fa"; // Import dashboard icon
+import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
+import clsx from "clsx";
+
+import {
+  FaBars,
+  FaTimes,
+  FaTachometerAlt,
+  FaSignInAlt,
+} from "react-icons/fa";
+
 import TropLogo from "../trop-logo";
-import { AiFillDashboard } from "react-icons/ai";
-import { GrLogin } from "react-icons/gr";
 
-const MainNav = () => {
+const links = [
+  { name: "About", href: "/about" },
+  { name: "Projects", href: "/projects" },
+  { name: "Install", href: "/install" },
+  { name: "Services", href: "/services" },
+  { name: "Contact", href: "/contact" },
+];
+
+export default function MainNav() {
   const [nav, setNav] = useState(false);
-  const { data: session } = useSession(); // Use session to determine if user is logged in
+  const { status } = useSession();
+  const pathname = usePathname();
 
-  const links = [
-    {
-      id: 1,
-      link: '/about',
-      name: 'About'
-    },
-    {
-      id: 2,
-      link: '/projects',
-      name: 'Projects'
-    },
-    {
-      id: 3,
-      link: '/install',
-      name: 'Install'
-    },
-    {
-      id: 4,
-      link: '/services',
-      name: 'Services'
-    },
-    {
-      id: 5,
-      link: '/contact',
-      name: 'Contact'
-    },
-  ];
+  const isAuthenticated = status === "authenticated";
+
+  const accountLink = isAuthenticated
+    ? "/dashboard"
+    : "/login";
+
+  const accountLabel = isAuthenticated
+    ? "Dashboard"
+    : "Log In";
+
+  const AccountIcon = isAuthenticated
+    ? FaTachometerAlt
+    : FaSignInAlt;
+
+  const closeMenu = () => setNav(false);
 
   return (
-    <div id="trop-nav" className="flex justify-between items-center w-full h-20 px-4 text-white bg-black nav z-20">
-      <div>
-        <h3 className="text-3xl font-signature ml-2">
-          <a
-            className="link-underline link-underline-black"
-            href="/"
-            rel="noreferrer"
-          >
-            <TropLogo />
-          </a>
-        </h3>
-      </div>
+   <header
+  id="trop-nav"
+  className="relative z-50 border-b border-tropical-teal/30 bg-[#0B3323] text-white shadow-md"
+>
 
-      <ul className="hidden md:flex">
-       
-        {links.map(({ id, link, name }) => (
-          <li
-            key={id}
-            className="nav-links px-4 cursor-pointer capitalize font-medium text-gray-500 hover:scale-105 hover:text-white duration-200 link-underline"
-          >
-            <Link href={link}>{name}</Link>
-          </li>
-        ))}
-
-         {(session !== null && session !== undefined) ? 
-         (
-              <li
-                className="nav-links px-4 cursor-pointer capitalize font-medium text-gray-500 hover:scale-105 hover:text-white duration-200 link-underline"
-              >
-                <Link href="/dashboard">
-                <AiFillDashboard aria-label="dashboard" size={20} className="inline-block mr-2"/>
-              
-
-                </Link>
-              </li>
-          )  :
-          (   
-            <li
-              className="nav-links px-4 cursor-pointer capitalize font-medium text-gray-500 hover:scale-105 hover:text-white duration-200 link-underline"
-            >
-              <Link href="/login">
-              <GrLogin aria-label="login" size={20} className="inline-block mr-2"/>
-            
-
-              </Link>
-            </li>
-          )
-        }
-
-        
-      </ul>
-
-      <div
-        onClick={() => setNav(!nav)}
-        className="cursor-pointer pr-4 z-30 text-gray-500 md:hidden"
+      <nav
+        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8"
+        aria-label="Main navigation"
       >
-        {nav ? <FaTimes size={30} /> : <FaBars size={30} />}
-      </div>
 
-      {nav && (
-        <ul className="flex flex-col justify-center items-center absolute top-0 left-0 w-full h-screen bg-gradient-to-b from-black to-gray-800 text-gray-500 z-20">
-          {session && (
-            <li
-              className="px-4 cursor-pointer capitalize py-6 text-4xl"
+        {/* LOGO */}
+        <Link
+          href="/"
+          onClick={closeMenu}
+          className="flex items-center transition hover:opacity-90"
+          aria-label="Tropical Landscaping Co homepage"
+        >
+          <TropLogo />
+        </Link>
+
+        {/* DESKTOP NAVIGATION */}
+        <div className="hidden items-center gap-2 md:flex">
+
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={clsx(
+                "rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200",
+                pathname === link.href
+                  ? "bg-white/15 text-white"
+                  : "text-green-100 hover:bg-white/10 hover:text-white"
+              )}
             >
-              <Link onClick={() => setNav(!nav)} href="/dashboard">
-                <FaTachometerAlt size={30} className="inline-block mr-2" />
-                Dashboard
-              </Link>
-            </li>
-          )}
-          {links.map(({ id, link, name }) => (
-            <li
-              key={id}
-              className="px-4 cursor-pointer capitalize py-6 text-4xl"
-            >
-              <Link onClick={() => setNav(!nav)} href={link}>
-                {name}
-              </Link>
-            </li>
+              {link.name}
+            </Link>
           ))}
-        </ul>
-      )}
-    </div>
-  );
-};
 
-export default MainNav;
+          {/* ACCOUNT BUTTON */}
+          {status !== "loading" && (
+            <Link
+              href={accountLink}
+              className="ml-3 inline-flex items-center gap-2 rounded-full bg-tropical-forest px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-tropical-teal hover:text-tropical-dark"
+            >
+              <AccountIcon className="h-4 w-4" />
+              {accountLabel}
+            </Link>
+          )}
+
+        </div>
+
+        {/* MOBILE MENU BUTTON */}
+        <button
+          type="button"
+          onClick={() => setNav(!nav)}
+          className="rounded-lg p-2 text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tropical-teal md:hidden"
+          aria-label={nav ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={nav}
+          aria-controls="mobile-navigation"
+        >
+          {nav ? (
+            <FaTimes className="h-6 w-6" />
+          ) : (
+            <FaBars className="h-6 w-6" />
+          )}
+        </button>
+
+      </nav>
+
+      {/* MOBILE NAVIGATION */}
+      {nav && (
+        <div
+          id="mobile-navigation"
+          className="absolute left-0 top-full w-full border-t border-white/10 bg-tropical-dark shadow-xl md:hidden"
+        >
+          <div className="flex flex-col gap-2 px-5 py-6">
+
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className={clsx(
+                  "rounded-xl px-5 py-3 text-lg font-medium transition",
+                  pathname === link.href
+                    ? "bg-tropical-forest text-white"
+                    : "text-green-100 hover:bg-white/10 hover:text-white"
+                )}
+              >
+                {link.name}
+              </Link>
+            ))}
+
+            {/* MOBILE ACCOUNT LINK */}
+            {status !== "loading" && (
+              <Link
+                href={accountLink}
+                onClick={closeMenu}
+                className="mt-4 flex items-center justify-center gap-3 rounded-xl bg-tropical-forest px-5 py-4 font-semibold text-white transition hover:bg-tropical-teal hover:text-tropical-dark"
+              >
+                <AccountIcon className="h-5 w-5" />
+                {accountLabel}
+              </Link>
+            )}
+
+          </div>
+        </div>
+      )}
+
+    </header>
+  );
+}

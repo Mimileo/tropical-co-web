@@ -1,24 +1,30 @@
-import React from 'react';
-import Form from './form';
-import { redirect } from 'next/navigation';
-import TropLogo from '../ui/trop-logo';
-import TropCircle from '../ui/trop-circle';
-import { auth } from '@/auth';
+import type { Metadata } from "next";
+import Form from "./form";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
+
+export const metadata: Metadata = {
+  title: "Register | Tropical Landscaping Co",
+  description: "Create your Tropical Landscaping account.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function RegisterPage() {
   const session = await auth();
+
+  // Prevent authenticated users from registering again
   if (session) {
-    //redirect('/');
+    redirect("/dashboard");
   }
-  return  (<main className="flex items-center justify-center md:h-screen">
-      <div className="relative mx-auto flex w-full max-w-[400px] flex-col space-y-2.5 p-4 md:-mt-32">
-        <div className="flex h-20 w-full items-end rounded-lg bg-blue-400 p-3 md:h-36">
-          <div className="w-32 text-white md:w-36">
-            <TropCircle />
-          </div>
-        </div>
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-tropical-cream px-4 py-12">
+      <div className="w-full max-w-md">
         <Form />
       </div>
-    </main>);
+    </main>
+  );
 }
-
