@@ -71,7 +71,7 @@ export default function Footer() {
                 </li>
 
                 <li>
-                  <Link href="/installation" className="transition hover:text-tropical-teal">
+                  <Link href="/install" className="transition hover:text-tropical-teal">
                     Installation
                   </Link>
                 </li>
