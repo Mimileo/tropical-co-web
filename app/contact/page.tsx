@@ -1,3 +1,4 @@
+//app/contact/page.tsx
 import { FaEnvelope, FaEnvelopeSquare, FaMapMarker, FaPhone, FaSearchLocation } from "react-icons/fa";
 import { ContactForm } from "../ui/contact-form";
 import { GrLocationPin, GrMapLocation } from "react-icons/gr";
