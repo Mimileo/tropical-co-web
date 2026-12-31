@@ -1,30 +1,49 @@
-// lib/ emailUtils.ts/sendWelcomeEmail.td
-import mail from '@sendgrid/mail';
-
-mail.setApiKey(process.env.SENDGRID_API_KEY || '');
+import { Resend } from 'resend';
 
 type WelcomeEmailData = {
   to: string;
   name: string;
-  customMessage?: string;  // Optional custom message
+  customMessage?: string;
 };
 
-export async function sendWelcomeEmail({ to, name, customMessage }: WelcomeEmailData) {
-  const data = {
-    to,
-    from: 'welcome@tropicallandscaping.tech',
-    subject: 'Welcome to Tropical Landscaping!',
-    templateId: "d-101234a2d3de47109dafcba3574a5279",
-    dynamicTemplateData: {
-      fullName: name,
-      customMessage: customMessage || "We're excited to have you with us!",  // Default message if not provided
-    },
-  };
-
+export async function sendWelcomeEmail({
+  to,
+  name,
+  customMessage,
+}: WelcomeEmailData) {
   try {
-    await mail.send(data);
-    console.log('Welcome email sent successfully.');
+    const apiKey = process.env.RESEND_API_KEY;
+
+    if (!apiKey) {
+      throw new Error('RESEND_API_KEY is not configured');
+    }
+
+    const resend = new Resend(apiKey);
+
+    const message =
+      customMessage || "We're excited to have you with us!";
+
+    const { data, error } = await resend.emails.send({
+      to,
+      from: 'Tropical Landscaping <welcome@tropicallandscaping.tech>',
+      subject: 'Welcome to Tropical Landscaping!',
+      text: `Hello ${name},
+
+Welcome to Tropical Landscaping!
+
+${message}
+
+Best regards,
+Tropical Landscaping Co.
+https://www.tropicallandscaping.tech`,
+    });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    console.log('Welcome email sent successfully:', data?.id);
   } catch (error) {
-    console.error('Error sending welcome email:');
+    console.error('Error sending welcome email:', error);
   }
 }
